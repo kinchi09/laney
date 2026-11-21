@@ -41,7 +41,7 @@ function updateDisplay(): void {
 
 // Provides a new guess to the Laney instance.
 function placeNumber(lane: number): void {
-  laney.placeNumberInLane(lane);
+  laney.placeNumberInLane(lane, lanes);
   updateDisplay();
 }
 

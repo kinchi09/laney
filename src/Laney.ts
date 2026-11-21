@@ -24,9 +24,9 @@ export default class Laney {
    * @param laneIndex index of the lane to receive the number.
    * @returns void
    */
-  public placeNumberInLane(laneIndex: number): void {
+  public placeNumberInLane(laneIndex: number, lanes: number): void {
     this.lanes[laneIndex].addNumber(this.nextNumbers[0]);
-    this.nextNumbers = this.nextNumbers.slice(1, 3);
+    this.nextNumbers = this.nextNumbers.slice(1, lanes);
     this.nextNumbers.push(new LaneNumber());
   }
 
@@ -36,18 +36,22 @@ export default class Laney {
    * @returns string
    */
   public getMessage(): string {
-    const word: Array<string> = ["", "", ""];
-    this.nextNumbers.forEach((number: LaneNumber, index: number) => {
-      if (this.nextNumbers[index].isSecret()) {
-        word[index] = "???";
-      } else {
-        word[index] = String(this.nextNumbers[index].getValue());
-      }
-    });
-    if (!this.busted) {
-      return `Next numbers: ${word[0]}, ${word[1]}, ${word[2]}`;
+    if (this.busted) {
+      return "You busted! Start a new game?";
     }
-    return "You busted! Start a new game?";
+    let nextNumber: string = "Next numbers: ";
+    const word: Array<string> = [];
+    for (let i: number = 0; i < this.lanes.length; i++) {
+      if (this.nextNumbers[i].isSecret()) {
+        word[i] = "???";
+      } else {
+        word[i] = String(this.nextNumbers[i].getValue());
+      }
+    }
+    for (let i: number = 0; i < this.lanes.length - 1; i++) {
+      nextNumber += `${word[i]}, `;
+    }
+    return nextNumber + word[this.lanes.length - 1];
   }
 
   /**
